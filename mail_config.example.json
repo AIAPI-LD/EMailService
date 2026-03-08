@@ -1,0 +1,38 @@
+{
+  "default_provider_id": "cf_main",
+  "store": {
+    "path": "./data/mailboxes.json"
+  },
+  "providers": {
+    "cf_main": {
+      "type": "cloudflare_worker",
+      "worker_domain": "your-worker.workers.dev",
+      "email_domain": "your-mail-domain.com",
+      "admin_password_env": "ADMIN_PASSWORD",
+      "token_ttl_seconds": 604800,
+      "request_timeout_sec": 15,
+      "enable_prefix": true
+    },
+    "mock_local": {
+      "type": "mock",
+      "token_ttl_seconds": 3600,
+      "domain": "mock.local"
+    },
+    "duck_main": {
+      "type": "duckmail",
+      "api_base": "https://api.duckmail.sbs",
+      "api_key": "${DUCKMAIL_API_KEY}",
+      "default_domain": "",
+      "token_ttl_seconds": 604800,
+      "request_timeout_sec": 15,
+      "create_max_retries": 6,
+      "password_length": 14
+    },
+    "gpt_main": {
+      "type": "gpt_mail",
+      "base_url": "https://mail.chatgpt.org.uk",
+      "request_timeout_sec": 10,
+      "extra_headers": {}
+    }
+  }
+}
